@@ -6,11 +6,12 @@ from tensorflow.keras.layers import Dense, Dropout, GlobalAveragePooling2D
 from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint, ReduceLROnPlateau
 import os
-from config import DATA_DIR, MODEL_PATH
+from config import DATA_DIR, MODEL_PATH, TARGET_IMAGE_HEIGHT, TARGET_IMAGE_WIDTH
 
 # =========================== CONFIG ================================
 data_dir = str(DATA_DIR)
-img_size = 224
+img_height = TARGET_IMAGE_HEIGHT
+img_width = TARGET_IMAGE_WIDTH
 batch_size = 32
 epochs = 30  # antes 10, ahora mucho mejor
 learning_rate = 1e-4
@@ -32,7 +33,7 @@ datagen = ImageDataGenerator(
 
 train_generator = datagen.flow_from_directory(
     data_dir,
-    target_size=(img_size, img_size),
+    target_size=(img_height, img_width),
     batch_size=batch_size,
     class_mode='categorical',
     subset='training'
@@ -40,14 +41,14 @@ train_generator = datagen.flow_from_directory(
 
 val_generator = datagen.flow_from_directory(
     data_dir,
-    target_size=(img_size, img_size),
+    target_size=(img_height, img_width),
     batch_size=batch_size,
     class_mode='categorical',
     subset='validation'
 )
 
 # ===================== MODELO BASE ================================
-base_model = MobileNetV2(input_shape=(img_size, img_size, 3),
+base_model = MobileNetV2(input_shape=(img_height, img_width, 3),
                          include_top=False, weights='imagenet')
 
 base_model.trainable = False

@@ -4,13 +4,14 @@ import imutils
 import tkinter as tk
 from tkinter import simpledialog, messagebox
 from config import (
-    CAPTURE_BOX_SIZE,
-    CAPTURE_GUIDE,
+    CAPTURE_BOX_HEIGHT,
+    CAPTURE_BOX_WIDTH,
     CAMERA_HEIGHT,
     CAMERA_WIDTH,
     CLASS_FOLDERS,
     DATA_DIR,
-    TARGET_IMAGE_SIZE,
+    TARGET_IMAGE_HEIGHT,
+    TARGET_IMAGE_WIDTH,
 )
 
 base_path = str(DATA_DIR)
@@ -31,15 +32,12 @@ def capturar_datos(nombre, num_imagenes=300):
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_HEIGHT)
     count = 0
 
-    recuadro_w, recuadro_h = CAPTURE_BOX_SIZE, CAPTURE_BOX_SIZE
+    recuadro_w, recuadro_h = CAPTURE_BOX_WIDTH, CAPTURE_BOX_HEIGHT
     x_start = (CAMERA_WIDTH - recuadro_w) // 2
     y_start = (CAMERA_HEIGHT - recuadro_h) // 2
 
     print("Presiona 's' para detener la captura.")
     print("Presiona 'c' para capturar una imagen dentro del recuadro.")
-    print("Recomendaciones:")
-    for guide in CAPTURE_GUIDE:
-        print(f"- {guide}")
 
     while True:
         ret, frame = cap.read()
@@ -64,7 +62,7 @@ def capturar_datos(nombre, num_imagenes=300):
         if key == ord('c'):
             # Capturar la región dentro del recuadro
             roi = aux_frame[y_start:y_start + recuadro_h, x_start:x_start + recuadro_w]
-            roi_resized = cv2.resize(roi, (TARGET_IMAGE_SIZE, TARGET_IMAGE_SIZE))
+            roi_resized = cv2.resize(roi, (TARGET_IMAGE_WIDTH, TARGET_IMAGE_HEIGHT))
             cv2.imwrite(os.path.join(ruta_carpeta, f'{nombre}_{count}.jpg'), roi_resized)
             print(f"Imagen {count} capturada.")
             count += 1

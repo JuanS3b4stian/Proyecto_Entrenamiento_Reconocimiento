@@ -7,11 +7,14 @@ import os
 import pandas as pd
 from datetime import datetime
 from config import (
+    CAPTURE_BOX_HEIGHT,
+    CAPTURE_BOX_WIDTH,
     CAMERA_HEIGHT,
     CAMERA_WIDTH,
-    CAPTURE_BOX_SIZE,
     EXCEL_LOG_PATH,
     MODEL_PATH,
+    TARGET_IMAGE_HEIGHT,
+    TARGET_IMAGE_WIDTH,
 )
 
 # ========================== CONFIGURACIÓN ==========================
@@ -19,15 +22,15 @@ PUERTO_SERIAL = 'COM3'
 BAUD_RATE = 9600
 
 RUTA_MODELO = str(MODEL_PATH)
-CLASES = ['MrTea', 'No_Identificados', 'Sprite']
+CLASES = ['MrTea', 'No_Identificados', 'Pepsi']
 
 UMBRAL_CONFIANZA = 0.95
 TIEMPO_COOLDOWN = 2.0  
 
 FRAME_WIDTH = CAMERA_WIDTH
 FRAME_HEIGHT = CAMERA_HEIGHT
-ROI_WIDTH = CAPTURE_BOX_SIZE
-ROI_HEIGHT = CAPTURE_BOX_SIZE
+ROI_WIDTH = CAPTURE_BOX_WIDTH
+ROI_HEIGHT = CAPTURE_BOX_HEIGHT
 
 ARCHIVO_EXCEL = str(EXCEL_LOG_PATH)
 
@@ -101,7 +104,7 @@ while True:
     roi = frame[y1:y2, x1:x2]
 
     try:
-        img = cv2.resize(roi, (224, 224))
+        img = cv2.resize(roi, (TARGET_IMAGE_WIDTH, TARGET_IMAGE_HEIGHT))
         img = img.astype('float32') / 255.0
         img = np.expand_dims(img, axis=0)
 
