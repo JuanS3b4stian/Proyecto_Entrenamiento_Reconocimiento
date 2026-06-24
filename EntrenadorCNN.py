@@ -6,9 +6,10 @@ from tensorflow.keras.layers import Dense, Dropout, GlobalAveragePooling2D
 from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint, ReduceLROnPlateau
 import os
+from config import DATA_DIR, MODEL_PATH
 
 # =========================== CONFIG ================================
-data_dir = 'C:/Users/pc/Documents/TdeA 2025-2/BigData Vacacional/ProyectoR/ObjetosV2/Data'
+data_dir = str(DATA_DIR)
 img_size = 224
 batch_size = 32
 epochs = 30  # antes 10, ahora mucho mejor
@@ -69,7 +70,7 @@ callbacks = [
     EarlyStopping(monitor='val_loss', patience=6, restore_best_weights=True),
     ReduceLROnPlateau(monitor='val_loss', factor=0.3, patience=3),
     ModelCheckpoint(
-        "best_model.h5", monitor="val_loss", save_best_only=True, verbose=1)
+    str(MODEL_PATH), monitor="val_loss", save_best_only=True, verbose=1)
 ]
 
 # ===================== ENTRENAMIENTO FASE 1 =======================
@@ -100,6 +101,6 @@ model.fit(
 )
 
 # ===================== GUARDAR MODELO ================================
-modelo_path = 'C:/Users/pc/Documents/TdeA 2025-2/BigData Vacacional/ProyectoR/ProyectoObjetosV2/modeloCNN.h5'
+modelo_path = str(MODEL_PATH)
 model.save(modelo_path)
 print(f"\n✅ Modelo guardado en {modelo_path}")

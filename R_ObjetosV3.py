@@ -6,23 +6,30 @@ import time
 import os
 import pandas as pd
 from datetime import datetime
+from config import (
+    CAMERA_HEIGHT,
+    CAMERA_WIDTH,
+    CAPTURE_BOX_SIZE,
+    EXCEL_LOG_PATH,
+    MODEL_PATH,
+)
 
 # ========================== CONFIGURACIÓN ==========================
-PUERTO_SERIAL = 'COM6'
+PUERTO_SERIAL = 'COM3'
 BAUD_RATE = 9600
 
-RUTA_MODELO = r'C:/Users/pc/Documents/TdeA 2025-2/BigData Vacacional/ProyectoR/best_model.h5'
-CLASES = ['Ninguno','Pool_Pina']
+RUTA_MODELO = str(MODEL_PATH)
+CLASES = ['MrTea', 'No_Identificados', 'Sprite']
 
 UMBRAL_CONFIANZA = 0.95
 TIEMPO_COOLDOWN = 2.0  
 
-FRAME_WIDTH = 640
-FRAME_HEIGHT = 480  
-ROI_WIDTH = 300
-ROI_HEIGHT = 300
+FRAME_WIDTH = CAMERA_WIDTH
+FRAME_HEIGHT = CAMERA_HEIGHT
+ROI_WIDTH = CAPTURE_BOX_SIZE
+ROI_HEIGHT = CAPTURE_BOX_SIZE
 
-ARCHIVO_EXCEL = "registro_envases.xlsx"
+ARCHIVO_EXCEL = str(EXCEL_LOG_PATH)
 
 # ========================== FUNCIONES ==========================
 
